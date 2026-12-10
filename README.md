@@ -7,7 +7,7 @@
 
 > **AI Agent Skill dịch toàn văn (Zero-Truncation) các bài viết kỹ thuật, engineering blogs và sách trắng (Anthropic, OpenAI, Stripe, Spotify, Google, Substack...) sang tiếng Việt chuẩn xuất bản và đóng gói thành trang tài liệu HTML hiện đại tự chứa 100% offline.**
 
-[🇬🇧 English](README.en.md) · **🇻🇳 Tiếng Việt** · 🌐 **[Trải Nghiệm Live Demo](https://maingocanh1702.github.io/web-article-translator/)**
+[🇬🇧 English](README.en.md) · **🇻🇳 Tiếng Việt** · 🌐 **[Trải Nghiệm Live Demo](https://maingocanh1702.github.io/web-article-translator/)** · 🚀 **[Agent Skills Hub](https://github.com/maingocanh1702/agent-skills)**
 
 ---
 

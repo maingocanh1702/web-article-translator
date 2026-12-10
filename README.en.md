@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20%7C%20Codex%20%7C%20Antigravity%20%7C%20AI%20Agents-green.svg)](#-installation)
 
-**🇬🇧 English** · [🇻🇳 Tiếng Việt](README.md) · 🌐 **[Live Demo](https://maingocanh1702.github.io/web-article-translator/)**
+**🇬🇧 English** · [🇻🇳 Tiếng Việt](README.md) · 🌐 **[Live Demo](https://maingocanh1702.github.io/web-article-translator/)** · 🚀 **[Agent Skills Hub](https://github.com/maingocanh1702/agent-skills)**
 
 > **An AI agent skill that translates technical web articles, engineering blogs, and whitepapers (Anthropic, OpenAI, Stripe, Spotify, Google, Substack...) into unabridged, publication-grade Vietnamese — packaged as a 100% offline-ready Modern Documentation HTML Reader.**
 
