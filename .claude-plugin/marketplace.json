@@ -1,0 +1,14 @@
+{
+  "name": "web-article-translator",
+  "description": "Skill that translates technical web articles, engineering blogs, and whitepapers into unabridged Vietnamese modern documentation HTML",
+  "owner": {
+    "name": "Ngoc-Anh"
+  },
+  "plugins": [
+    {
+      "name": "web-article-translator",
+      "source": "./",
+      "description": "Unabridged technical web article & whitepaper translator to Vietnamese with a 980px Modern Documentation Reader, Anthropic Tree TOC, Base64 offline images, Click-to-Zoom Lightbox, Zero-Truncation verifier, and deduplication ledger."
+    }
+  ]
+}
