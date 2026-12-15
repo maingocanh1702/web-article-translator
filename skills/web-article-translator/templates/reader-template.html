@@ -4,6 +4,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{{PAGE_TITLE}}</title>
+  <link rel="canonical" href="{{ORIGINAL_URL}}"/>
 
   <!-- Premium Fonts for Vietnamese Technical Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -193,8 +194,25 @@
     }
 
     .header-source {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
       color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.32rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 36px;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .header-source:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
     /* Master Layout: Left Sidebar Rail + Right Wide 980px Reading Canvas */
@@ -267,6 +285,7 @@
       font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -440,6 +459,7 @@
       border: 1px solid transparent;
       border-radius: 6px;
       text-align: left;
+      text-decoration: none;
       min-height: 44px;
       padding: 0.45rem 0.6rem;
       cursor: pointer;
@@ -469,6 +489,84 @@
       border-radius: 16px;
       padding: 3.5rem 4rem;
       box-shadow: var(--shadow-card);
+    }
+
+    /* Prominent Original Source URL Attribution Bar */
+    .source-url-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1.75rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      font-family: var(--font-ui);
+    }
+
+    .source-url-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .source-url-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .source-url-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--blue-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .source-url-link:hover {
+      color: var(--text-heading);
+    }
+
+    .source-url-copy-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-body);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .source-url-copy-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-soft);
     }
 
     /* Article Meta & Byline */
@@ -1107,7 +1205,7 @@
     </div>
     <div class="header-right">
       <span class="header-pill">{{HEADER_BADGE}}</span>
-      <span class="header-source">{{HEADER_SUBTITLE}}</span>
+      <a href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer" class="header-source" title="Mở bài viết gốc: {{ORIGINAL_URL}}">{{HEADER_SUBTITLE}} ↗</a>
     </div>
   </header>
 
@@ -1123,7 +1221,8 @@
       <div class="rail-mini-icons">
         <button type="button" class="rail-mini-btn" title="Mở cây mục lục" aria-label="Mở cây mục lục" onclick="toggleSidebar()">☰</button>
         <button type="button" class="rail-mini-btn" id="miniPct" title="Tiến độ đọc" aria-label="Tiến độ đọc" onclick="toggleSidebar()">0%</button>
-        <button type="button" class="rail-mini-btn" title="Sao chép liên kết" aria-label="Sao chép liên kết" onclick="copyCurrentUrl()">🔗</button>
+        <a class="rail-mini-btn" href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer" title="Mở bài viết gốc" aria-label="Mở bài viết gốc">↗</a>
+        <button type="button" class="rail-mini-btn" title="Sao chép URL gốc" aria-label="Sao chép URL gốc" onclick="copyOriginalUrl()">🔗</button>
         <button type="button" class="rail-mini-btn" title="Lên đầu trang" aria-label="Lên đầu trang" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
       </div>
 
@@ -1141,8 +1240,11 @@
 
         <div class="rail-actions">
           <div class="th">THAO TÁC</div>
-          <button type="button" id="btnCopyUrl" class="rail-action-btn" onclick="copyCurrentUrl()">
-            <span class="br">└</span> Sao chép liên kết
+          <a class="rail-action-btn" href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer" title="{{ORIGINAL_URL}}">
+            <span class="br">├</span> Mở bài viết gốc ↗
+          </a>
+          <button type="button" id="btnCopyOriginUrl" class="rail-action-btn" onclick="copyOriginalUrl()">
+            <span class="br">├</span> Sao chép URL gốc
           </button>
           <button type="button" id="btnScrollTop" class="rail-action-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
             <span class="br">└</span> Cuộn lên đầu trang
@@ -1153,6 +1255,13 @@
 
     <!-- Main Reading Area (Wide 980px) -->
     <main class="main-canvas">
+      <div id="source-url-bar" class="source-url-bar" data-original-url="{{ORIGINAL_URL}}">
+        <div class="source-url-main">
+          <span class="source-url-label">🔗 URL BÀI GỐC</span>
+          <a class="source-url-link" href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer">{{ORIGINAL_URL}}</a>
+        </div>
+        <button type="button" class="source-url-copy-btn" onclick="copyOriginalUrl(this)">Sao chép URL</button>
+      </div>
       {{MAIN_ARTICLE_BODY}}
     </main>
   </div>
@@ -1307,19 +1416,34 @@
     }
 
     /* Clipboard Copy Helpers */
-    function copyCurrentUrl() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.getElementById('btnCopyUrl');
-        if (btn) {
-          const orig = btn.innerHTML;
-          btn.innerHTML = '<span class="br">✓</span> Đã sao chép liên kết!';
-          btn.style.color = 'var(--emerald-accent)';
+    function copyOriginalUrl(triggerBtn) {
+      const bar = document.getElementById('source-url-bar');
+      const originUrl = (bar && bar.getAttribute('data-original-url')) || window.location.href;
+      navigator.clipboard.writeText(originUrl).then(() => {
+        if (triggerBtn) {
+          const origTxt = triggerBtn.textContent;
+          triggerBtn.textContent = '✓ Đã chép URL';
+          triggerBtn.style.color = 'var(--emerald-accent)';
           setTimeout(() => {
-            btn.innerHTML = orig;
-            btn.style.color = '';
+            triggerBtn.textContent = origTxt;
+            triggerBtn.style.color = '';
+          }, 2000);
+        }
+        const railBtn = document.getElementById('btnCopyOriginUrl');
+        if (railBtn) {
+          const origRail = railBtn.innerHTML;
+          railBtn.innerHTML = '<span class="br">✓</span> Đã chép URL gốc!';
+          railBtn.style.color = 'var(--emerald-accent)';
+          setTimeout(() => {
+            railBtn.innerHTML = origRail;
+            railBtn.style.color = '';
           }, 2000);
         }
       });
+    }
+
+    function copyCurrentUrl() {
+      copyOriginalUrl();
     }
 
     function copyCodeBlock(btn) {

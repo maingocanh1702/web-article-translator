@@ -28,6 +28,7 @@ class TextExtractor(HTMLParser):
         self.h3_count = 0
         self.current_tag: str | None = None
         self.box_count = 0
+        self.original_url: str | None = None
 
     def handle_starttag(self, tag, attrs):
         self.current_tag = tag
@@ -35,6 +36,15 @@ class TextExtractor(HTMLParser):
         cls = attr_dict.get("class") or ""
         if tag in ("main", "article") or "main-canvas" in cls:
             self.in_main = True
+
+        if "data-original-url" in attr_dict and attr_dict["data-original-url"]:
+            self.original_url = attr_dict["data-original-url"].strip()
+        elif tag == "link" and attr_dict.get("rel") == "canonical" and attr_dict.get("href"):
+            if not self.original_url:
+                self.original_url = attr_dict["href"].strip()
+        elif tag == "a" and ("source-url-link" in cls or "header-source" in cls) and attr_dict.get("href"):
+            if not self.original_url:
+                self.original_url = attr_dict["href"].strip()
 
         if tag == "h2":
             self.h2_count += 1
@@ -72,6 +82,7 @@ def verify_file(
     html_file: str,
     original_words: int = 0,
     min_ratio: float = 0.90,
+    require_source_url: bool = False,
     as_json: bool = False,
 ) -> bool:
     if not os.path.exists(html_file):
@@ -103,6 +114,13 @@ def verify_file(
     if unique_placeholders:
         passed = False
 
+    has_valid_source_url = bool(
+        parser.original_url
+        and re.match(r"^https?://[^\s{}]+$", parser.original_url)
+    )
+    if require_source_url and not has_valid_source_url:
+        passed = False
+
     if as_json:
         report = {
             "file": html_file,
@@ -115,6 +133,8 @@ def verify_file(
             "h2_count": parser.h2_count,
             "h3_count": parser.h3_count,
             "box_count": parser.box_count,
+            "original_url": parser.original_url,
+            "has_valid_source_url": has_valid_source_url,
             "placeholders": unique_placeholders,
         }
         print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -124,6 +144,7 @@ def verify_file(
     print("🔍 BÁO CÁO KIỂM ĐỊNH TOÀN VĂN & CHỐNG RÚT GỌN (ZERO-TRUNCATION AUDIT)")
     print("=" * 70)
     print(f"File đích:           {html_file}")
+    print(f"URL bài gốc:         {parser.original_url or '(Chưa gắn thẻ source-url-bar)'}")
     print(f"Dung lượng:          {file_size_kb:.1f} KB")
     print(f"Số từ tiếng Việt:    {vi_words:,} từ")
     print(f"Số lượng mục H2:     {parser.h2_count}")
@@ -153,6 +174,11 @@ def verify_file(
     else:
         print("✅ Không phát hiện từ khóa rút gọn hay placeholder.")
 
+    if has_valid_source_url:
+        print(f"✅ Đã hiển thị đầy đủ URL bài viết gốc: {parser.original_url}")
+    elif require_source_url:
+        print("❌ Thiếu URL bài viết gốc hợp lệ (cần điền {{ORIGINAL_URL}} trong #source-url-bar).")
+
     print("=" * 70 + "\n")
     return passed
 
@@ -175,6 +201,11 @@ def main():
         help="Minimum acceptable word ratio (default 0.90)",
     )
     parser.add_argument(
+        "--require-source-url",
+        action="store_true",
+        help="Fail verification if original http(s) source URL attribution is missing",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Output audit report as JSON",
@@ -185,6 +216,7 @@ def main():
         args.file,
         original_words=args.original_words,
         min_ratio=args.min_ratio,
+        require_source_url=args.require_source_url,
         as_json=args.json,
     )
     sys.exit(0 if ok else 1)

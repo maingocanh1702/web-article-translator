@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.4.0] - 2026-12-16
+
+### Added
+- **Built-in Original Source URL Attribution (`templates/reader-template.html`)**:
+  - Added prominent `#source-url-bar` at the top of `.main-canvas` displaying the full clickable original article URL alongside a one-click `Sao chép URL` button (`copyOriginalUrl()`) that copies the web origin URL even when opened offline via `file:///`.
+  - Added `<link rel="canonical" href="{{ORIGINAL_URL}}"/>`, upgraded `.header-source` in the sticky top header into an interactive external link, and added `Mở bài viết gốc ↗` + `Sao chép URL gốc` actions to `#sidebar` (both desktop rail and 64px tablet icon strip).
+- **Source URL Verification Gate (`scripts/verify-completeness.py`)**:
+  - Automatically detects and prints `URL bài gốc:` in audit reports (and `"original_url"` / `"has_valid_source_url"` in `--json` output) and added `--require-source-url` flag to enforce valid `http(s)://` source attribution before handoff.
+  - Expanded unit test suite to 23 tests covering `#source-url-bar` template invariants and `--require-source-url` enforcement.
+
+---
+
 ## [v1.3.0] - 2026-12-10
 
 ### Added

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Unit test suite for web-article-translator (v1.3.0).
+Unit test suite for web-article-translator (v1.4.0).
 Run with:
     python3 -m unittest discover -s skills/web-article-translator/scripts -p "test_*.py" -v
 """
@@ -358,6 +358,22 @@ class VerifyCompletenessTests(unittest.TestCase):
         self.assertEqual(report["h3_count"], 1)
         self.assertEqual(report["box_count"], 3)
 
+    def test_verify_require_source_url_enforced(self):
+        words = " ".join(["Kiến trúc hệ thống tác tử bền bỉ"] * 25)
+        no_url_html = self._write_html(f"<h2>Chương 1</h2><p>{words}</p>")
+        self.assertFalse(
+            verify_mod.verify_file(no_url_html, original_words=100, require_source_url=True)
+        )
+
+        with_url_html = self._write_html(
+            '<div id="source-url-bar" class="source-url-bar" '
+            'data-original-url="https://www.langchain.com/blog/building-persistent-agents"></div>'
+            f"<h2>Chương 1</h2><p>{words}</p>"
+        )
+        self.assertTrue(
+            verify_mod.verify_file(with_url_html, original_words=100, require_source_url=True)
+        )
+
 
 class SkillPackageInvariantsTests(unittest.TestCase):
     def test_skill_frontmatter_claude_compatible(self):
@@ -374,7 +390,7 @@ class SkillPackageInvariantsTests(unittest.TestCase):
         self.assertRegex(frontmatter, r"(?m)^name:\s*web-article-translator\s*$")
         self.assertRegex(frontmatter, r"(?m)^description:\s*>-")
         self.assertRegex(frontmatter, r"(?m)^metadata:\s*$")
-        self.assertRegex(frontmatter, r'(?m)^\s+version:\s*"1\.3\.0"\s*$')
+        self.assertRegex(frontmatter, r'(?m)^\s+version:\s*"1\.4\.0"\s*$')
         self.assertRegex(frontmatter, r"(?m)^\s+keywords:\s*\[")
 
         # Must NOT have top-level version or keywords (rejected by Claude skill validator)
@@ -396,8 +412,10 @@ class SkillPackageInvariantsTests(unittest.TestCase):
             'id="tree"',
             'id="prog"',
             'id="lightbox-modal"',
+            'id="source-url-bar"',
         ):
             self.assertIn(required_id, tpl)
+        self.assertIn('data-original-url="{{ORIGINAL_URL}}"', tpl)
 
         # Extract <style> block and ensure no hardcoded hex/rgba outside :root
         style_match = re.search(r"<style>(.*?)</style>", tpl, re.S)

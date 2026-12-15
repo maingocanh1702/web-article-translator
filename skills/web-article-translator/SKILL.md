@@ -7,11 +7,11 @@ description: >-
   kiểm định tỷ lệ từ cơ học và sổ cái chống dịch trùng. Kích hoạt khi người dùng nhập '/web-article-translator', '/translate',
   'dịch bài viết này', 'dịch article', hoặc yêu cầu chuyển ngữ bài viết kỹ thuật web/HTML/PDF sang tiếng Việt.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   keywords: [web-article-translator, translate, translation, article, whitepaper, documentation, vietnamese, dich-bai, dich-ky-thuat, html-reader]
 ---
 
-# Web Article Translator & Modern Documentation Reader (v1.3)
+# Web Article Translator & Modern Documentation Reader (v1.4)
 ## Hệ Thống Dịch Bài Viết Web & Đóng Gói Tài Liệu Kỹ Thuật Chuẩn Xuất Bản
 
 Kỹ năng này giải quyết triệt để bài toán: **Dịch một bài viết công nghệ / tài liệu kỹ thuật / sách chuyên đề (Whitepaper, Playbook) từ web, file HTML hoặc PDF sang tiếng Việt chuẩn xuất bản mà vẫn bảo toàn 100% nội dung không rút gọn (Unabridged), giữ nguyên vẹn 100% hình ảnh/sơ đồ kiến trúc dưới dạng Base64 tự chứa, đồng thời nâng cấp giao diện thành dạng Tài Liệu Hiện Đại (Modern Documentation / Whitepaper Reader)**.
@@ -57,8 +57,9 @@ Sử dụng bộ khung chuẩn [`templates/reader-template.html`](templates/read
    - **Thanh Tiến Độ Đọc Retro ASCII (28-Char Bitmap Progress Bar):** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 86%`, đồng bộ cùng thanh tiến độ mảnh trên cùng (`#topProg`).
    - **Responsive 3 Breakpoints chuẩn mực:** Desktop (`>1024px`) cố định `240px` sticky rail → Tablet (`≤1024px`) thu gọn `64px` icon strip kèm nút bung drawer → Mobile (`≤768px`) ẩn hoàn toàn và mở qua nút hamburger `#menu-toggle` + `#sidebar-backdrop`.
    - **Ước tính thời gian đọc & tổng số từ:** Tự động đo và hiển thị `XX MIN READ · X.XXX TỪ`.
-   - **Tiêu đề trôi (Sticky Rail Title) & Thao tác nhanh:** Tự động hiện tiêu đề trên rail khi cuộn qua `H1`, tích hợp nút *Sao chép liên kết* và *Cuộn lên đầu trang*.
-2. **Khung Đọc Màn Hình Rộng Thoáng Đãng (Wide Canvas 980px):**
+   - **Tiêu đề trôi (Sticky Rail Title) & Thao tác nhanh:** Tự động hiện tiêu đề trên rail khi cuộn qua `H1`, tích hợp nút *Mở bài viết gốc ↗*, *Sao chép URL gốc* và *Cuộn lên đầu trang*.
+2. **Thanh Truy Xuất Nguồn Bài Viết Gốc Bắt Buộc (`#source-url-bar`) & Khung Đọc Rộng (Wide Canvas 980px):**
+   - **Bắt buộc hiển thị tường minh URL bài viết gốc (`{{ORIGINAL_URL}}`)** ở 4 vị trí đồng bộ: thẻ `<link rel="canonical">`, nút *Bài gốc ↗* trên thanh Header, thanh `#source-url-bar` ngay đầu bài đọc (hiển thị đầy đủ URL có thể bấm mở tab mới + nút *Sao chép URL*), và mục *Nguồn gốc* dưới chân bài viết (`.article-footer`).
    - Mở rộng không gian đọc lên `980px`, chữ nội dung `Lora` serif dễ đọc dài giờ, tiêu đề `Plus Jakarta Sans` hiện đại, toàn bộ màu sắc/bóng đổ khai báo qua biến CSS `:root`.
 3. **Hình Ảnh & Sơ Đồ Độ Nét Cao Tự Chứa 100% (Base64 Self-Containment & Lightbox):**
    - Đặt trong khung `.figure-card` bo tròn 14px kèm nhãn `.zoom-hint`.
@@ -124,7 +125,8 @@ python3 "<SKILL_DIR>/scripts/embed-images.py" \
 ```bash
 python3 "<SKILL_DIR>/scripts/verify-completeness.py" \
     "/path/to/{slug}-vi.html" \
-    --original-words <SO_TU_GOC>
+    --original-words <SO_TU_GOC> \
+    --require-source-url
 ```
 
 * Nếu tỷ lệ từ `< 0.90x` hoặc còn sót từ khóa rút gọn / biến `{{...}}`, script trả mã lỗi (`exit code 1`). **Bắt buộc bổ sung đầy đủ phần bị thiếu cho tới khi script báo PASS (`exit code 0`).**
@@ -168,7 +170,8 @@ python3 "<SKILL_DIR>/scripts/ledger.py" record \
 ## 5. Lệnh Mở Nhanh & Danh Mục Kiểm Tra Bàn Giao (Pre-Flight Audit)
 
 Trước khi bàn giao kết quả cho người dùng, kiểm tra nhanh:
-- [ ] `verify-completeness.py` trả về `✅` với tỷ lệ từ `>= 0.90x` và `0` placeholder còn sót?
+- [ ] `verify-completeness.py --require-source-url` trả về `✅` với tỷ lệ từ `>= 0.90x`, `0` placeholder còn sót và xác nhận có đầy đủ URL bài viết gốc?
+- [ ] Thanh `#source-url-bar` ở đầu bài viết, nút trên Header, nút trên Sidebar và `.article-footer` đều hiển thị và trỏ đúng tới URL bài viết gốc?
 - [ ] Mọi thẻ `<img>` đều là chuỗi `data:image/...;base64,...` (hoặc SVG nội tuyến), không còn URL ảnh ngoài hay `srcset` ngoài?
 - [ ] Bấm vào hình ảnh mở được Fullscreen Lightbox và đóng được bằng phím `Esc`?
 - [ ] Thanh mục lục `#tree` hiển thị đầy đủ các mục `H2`/`H3`, tự động cuộn mượt và cập nhật thanh tiến độ ASCII 28 ký tự?

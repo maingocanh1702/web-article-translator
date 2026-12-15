@@ -1,6 +1,6 @@
 # Web Article Translator & Modern Documentation Reader 📖
 
-[![Release](https://img.shields.io/badge/release-v1.3.0-blue.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v1.4.0-blue.svg)](CHANGELOG.md)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Interactive%20HTML-success.svg)](https://maingocanh1702.github.io/web-article-translator/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20%7C%20Codex%20%7C%20Antigravity%20%7C%20AI%20Agents-green.svg)](#-installation)
@@ -29,7 +29,7 @@ Translating long-form engineering blogs and 3,000–15,000-word technical playbo
 ### 1. The Zero-Truncation Invariant
 - **1:1 Structural Parity:** Every heading (`H1`–`H4`), paragraph, code block, table, failure mode, remedy, hands-on exercise, and case study in the original must appear in full in the Vietnamese edition.
 - **Partition & Assemble for Long Documents:** Documents exceeding `3,000` words or multi-page PDFs are partitioned into chapter segments and translated piece by piece rather than generated in one truncated pass.
-- **Mechanical Completeness Verifier (`verify-completeness.py`):** Audits the Vietnamese-to-English word-count ratio (`>= 0.90x` hard floor; typically `0.95x – 1.35x`) and scans for truncation markers or unreplaced `{{...}}` template placeholders.
+- **Mechanical Completeness Verifier (`verify-completeness.py`):** Audits the Vietnamese-to-English word-count ratio (`>= 0.90x` hard floor; typically `0.95x – 1.35x`), validates original source URL attribution (`#source-url-bar` / `--require-source-url`), and scans for truncation markers or unreplaced `{{...}}` template placeholders.
 
 ### 2. Modern Documentation Reader (`reader-template.html`)
 - **Anthropic `claude.dev`-Inspired Tree TOC (`#tree`):** `JetBrains Mono` navigation rail with Unix `└` branches, signature active pill box, and smooth CSS Grid sub-accordions (`.subs`) for `H3` sections.
@@ -136,7 +136,7 @@ Trigger directly in chat with `/web-article-translator <URL_OR_FILE>`.
 
 Ready-to-import archives live in [`packages/`](packages/):
 - 📦 [`packages/web-article-translator.skill`](packages/web-article-translator.skill) *(Latest)*
-- 📦 [`packages/web-article-translator-v1.3.0.skill`](packages/web-article-translator-v1.3.0.skill) *(Pinned v1.3.0)*
+- 📦 [`packages/web-article-translator-v1.4.0.skill`](packages/web-article-translator-v1.4.0.skill) *(Pinned v1.4.0)*
 
 ---
 
@@ -203,9 +203,9 @@ web-article-translator/
 │   └── index.html
 ├── packages/                               # Ready-to-import .skill archives
 │   ├── web-article-translator.skill
-│   └── web-article-translator-v1.3.0.skill
+│   └── web-article-translator-v1.4.0.skill
 ├── skills/
-│   └── web-article-translator/             # Skill source (v1.3.0)
+│   └── web-article-translator/             # Skill source (v1.4.0)
 │       ├── SKILL.md
 │       ├── scripts/
 │       │   ├── extract-article.py
