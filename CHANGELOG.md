@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.5.0] - 2026-12-16
+
+### Changed
+- **Authentic `claude.dev/blog` 12-Column Editorial Architecture (`templates/reader-template.html`, `docs/index.html`)**:
+  - Redesigned the entire reader layout to match `claude.dev/blog` (`building-effective-agent-automations`): flat full-canvas Warm Paper Light (`#FAF9F5`) and Obsidian Dark (`#141413`) themes with instant `[ T ] GIAO DIỆN` toggle (`localStorage` + `prefers-color-scheme`) and 100% of raw hex/rgba primitives centralized inside `:root`.
+  - Replaced the enclosed rounded card with a full-bleed 12-column `.hero` section (`1px` full-viewport hairline divider) aligned to columns `5 / 13`, featuring a `56x56px` terracotta Pixelgram tile, `.cat-chip`, medium-weight `H1`, `.standfirst`, 4-column Unix `└ ` metadata strip, and terminal-ruled `#source-url-bar`.
+  - Upgraded the sticky top header to a 12-column keyboard navigation bar (`[ O ] BÀI GỐC`, `[ C ] SAO CHÉP URL`, `[ T ] GIAO DIỆN`, keyboard shortcuts `O` / `C` / `T` / `Esc`), borderless high-contrast `TREE` rail, uppercase `JetBrains Mono` `H2` headings, and sharp `0px`-radius architectural `.code-panel`, `.figure-card`, `.table-wrap`, `1px`-gap `.stats-grid`, `.vector-diagram`, and optional `.audiobook-panel`.
+
+---
+
 ## [v1.4.0] - 2026-12-16
 
 ### Added

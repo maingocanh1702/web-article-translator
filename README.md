@@ -1,6 +1,6 @@
 # Web Article Translator & Modern Documentation Reader 📖
 
-[![Release](https://img.shields.io/badge/release-v1.4.0-blue.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v1.5.0-blue.svg)](CHANGELOG.md)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Interactive%20HTML-success.svg)](https://maingocanh1702.github.io/web-article-translator/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20%7C%20Codex%20%7C%20Antigravity%20%7C%20AI%20Agents-green.svg)](#-cài-đặt-installation)
@@ -136,7 +136,7 @@ Gọi nhanh trong khung chat bằng slash command `/web-article-translator <URL_
 
 Các gói đóng sẵn nằm trong thư mục [`packages/`](packages/):
 - 📦 [`packages/web-article-translator.skill`](packages/web-article-translator.skill) *(Bản mới nhất)*
-- 📦 [`packages/web-article-translator-v1.4.0.skill`](packages/web-article-translator-v1.4.0.skill) *(Ghim phiên bản v1.4.0)*
+- 📦 [`packages/web-article-translator-v1.5.0.skill`](packages/web-article-translator-v1.5.0.skill) *(Ghim phiên bản v1.5.0)*
 
 ---
 
@@ -208,9 +208,9 @@ web-article-translator/
 │   └── index.html
 ├── packages/                               # Gói .skill đóng sẵn để upload/import ngay
 │   ├── web-article-translator.skill
-│   └── web-article-translator-v1.4.0.skill
+│   └── web-article-translator-v1.5.0.skill
 ├── skills/
-│   └── web-article-translator/             # Mã nguồn chuẩn của skill (v1.4.0)
+│   └── web-article-translator/             # Mã nguồn chuẩn của skill (v1.5.0)
 │       ├── SKILL.md
 │       ├── scripts/
 │       │   ├── extract-article.py          # Bóc tách DOM + đếm từ + pre-encode Base64

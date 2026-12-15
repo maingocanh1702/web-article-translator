@@ -1,6 +1,6 @@
 # Web Article Translator & Modern Documentation Reader 📖
 
-[![Release](https://img.shields.io/badge/release-v1.4.0-blue.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v1.5.0-blue.svg)](CHANGELOG.md)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Interactive%20HTML-success.svg)](https://maingocanh1702.github.io/web-article-translator/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20%7C%20Codex%20%7C%20Antigravity%20%7C%20AI%20Agents-green.svg)](#-installation)
@@ -136,7 +136,7 @@ Trigger directly in chat with `/web-article-translator <URL_OR_FILE>`.
 
 Ready-to-import archives live in [`packages/`](packages/):
 - 📦 [`packages/web-article-translator.skill`](packages/web-article-translator.skill) *(Latest)*
-- 📦 [`packages/web-article-translator-v1.4.0.skill`](packages/web-article-translator-v1.4.0.skill) *(Pinned v1.4.0)*
+- 📦 [`packages/web-article-translator-v1.5.0.skill`](packages/web-article-translator-v1.5.0.skill) *(Pinned v1.5.0)*
 
 ---
 
@@ -203,9 +203,9 @@ web-article-translator/
 │   └── index.html
 ├── packages/                               # Ready-to-import .skill archives
 │   ├── web-article-translator.skill
-│   └── web-article-translator-v1.4.0.skill
+│   └── web-article-translator-v1.5.0.skill
 ├── skills/
-│   └── web-article-translator/             # Skill source (v1.4.0)
+│   └── web-article-translator/             # Skill source (v1.5.0)
 │       ├── SKILL.md
 │       ├── scripts/
 │       │   ├── extract-article.py

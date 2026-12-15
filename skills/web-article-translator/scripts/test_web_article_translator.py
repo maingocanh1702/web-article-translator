@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Unit test suite for web-article-translator (v1.4.0).
+Unit test suite for web-article-translator (v1.5.0).
 Run with:
     python3 -m unittest discover -s skills/web-article-translator/scripts -p "test_*.py" -v
 """
@@ -390,7 +390,7 @@ class SkillPackageInvariantsTests(unittest.TestCase):
         self.assertRegex(frontmatter, r"(?m)^name:\s*web-article-translator\s*$")
         self.assertRegex(frontmatter, r"(?m)^description:\s*>-")
         self.assertRegex(frontmatter, r"(?m)^metadata:\s*$")
-        self.assertRegex(frontmatter, r'(?m)^\s+version:\s*"1\.4\.0"\s*$')
+        self.assertRegex(frontmatter, r'(?m)^\s+version:\s*"1\.5\.0"\s*$')
         self.assertRegex(frontmatter, r"(?m)^\s+keywords:\s*\[")
 
         # Must NOT have top-level version or keywords (rejected by Claude skill validator)
@@ -413,9 +413,12 @@ class SkillPackageInvariantsTests(unittest.TestCase):
             'id="prog"',
             'id="lightbox-modal"',
             'id="source-url-bar"',
+            'id="articleHero"',
         ):
             self.assertIn(required_id, tpl)
         self.assertIn('data-original-url="{{ORIGINAL_URL}}"', tpl)
+        self.assertIn('data-pg="article"', tpl)
+        self.assertIn('function toggleTheme()', tpl)
 
         # Extract <style> block and ensure no hardcoded hex/rgba outside :root
         style_match = re.search(r"<style>(.*?)</style>", tpl, re.S)

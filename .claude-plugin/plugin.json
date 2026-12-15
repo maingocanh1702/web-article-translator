@@ -1,7 +1,7 @@
 {
   "name": "web-article-translator",
-  "displayName": "Web Article Translator & Modern Documentation Reader",
-  "version": "1.4.0",
+  "displayName": "Web Article Translator & claude.dev Editorial Reader",
+  "version": "1.5.0",
   "description": "Translate technical articles, engineering blogs, and whitepapers (Anthropic, OpenAI, Stripe, Spotify, Google, Substack...) into unabridged Vietnamese single-file HTML with Anthropic Tree TOC, Base64 offline images, Click-to-Zoom Lightbox, Zero-Truncation verification, and deduplication ledger.",
   "author": {
     "name": "Ngoc-Anh",

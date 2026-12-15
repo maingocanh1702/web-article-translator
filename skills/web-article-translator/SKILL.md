@@ -7,11 +7,11 @@ description: >-
   kiểm định tỷ lệ từ cơ học và sổ cái chống dịch trùng. Kích hoạt khi người dùng nhập '/web-article-translator', '/translate',
   'dịch bài viết này', 'dịch article', hoặc yêu cầu chuyển ngữ bài viết kỹ thuật web/HTML/PDF sang tiếng Việt.
 metadata:
-  version: "1.4.0"
-  keywords: [web-article-translator, translate, translation, article, whitepaper, documentation, vietnamese, dich-bai, dich-ky-thuat, html-reader]
+  version: "1.5.0"
+  keywords: [web-article-translator, translate, translation, article, whitepaper, documentation, vietnamese, dich-bai, dich-ky-thuat, html-reader, claude-dev]
 ---
 
-# Web Article Translator & Modern Documentation Reader (v1.4)
+# Web Article Translator & claude.dev Editorial Reader (v1.5)
 ## Hệ Thống Dịch Bài Viết Web & Đóng Gói Tài Liệu Kỹ Thuật Chuẩn Xuất Bản
 
 Kỹ năng này giải quyết triệt để bài toán: **Dịch một bài viết công nghệ / tài liệu kỹ thuật / sách chuyên đề (Whitepaper, Playbook) từ web, file HTML hoặc PDF sang tiếng Việt chuẩn xuất bản mà vẫn bảo toàn 100% nội dung không rút gọn (Unabridged), giữ nguyên vẹn 100% hình ảnh/sơ đồ kiến trúc dưới dạng Base64 tự chứa, đồng thời nâng cấp giao diện thành dạng Tài Liệu Hiện Đại (Modern Documentation / Whitepaper Reader)**.
@@ -48,23 +48,20 @@ Kích hoạt khi:
 
 ## 2. Các Trụ Cột Nâng Cấp Giao Diện (Layout Principles)
 
-Sử dụng bộ khung chuẩn [`templates/reader-template.html`](templates/reader-template.html) lấy cảm hứng từ **Anthropic Research (`claude.dev/blog`) · Stripe Docs · GitBook**:
+Sử dụng bộ khung chuẩn [`templates/reader-template.html`](templates/reader-template.html) tái tạo nguyên bản hệ thống thiết kế 12 cột của **Anthropic `claude.dev/blog` (`building-effective-agent-automations`)**:
 
-1. **Thanh Mục Lục Dạng Cây Kỹ Thuật (Anthropic Tree TOC & Responsive Reading Rail):**
-   - Phông chữ lập trình `JetBrains Mono`, các nhánh cây Unix `└` và thẻ định danh `TREE`.
+1. **Kiến Trúc Lưới 12 Cột & Khối Hero Tách Biệt Chuẩn `claude.dev/blog` (`.hero` + `.body-grid`):**
+   - **Thanh điều hướng phím tắt (`nav.grid-nav`):** Lưới 12 cột tích hợp huy hiệu Pixelgram đất nung (`#D97757`), các nút phím tắt `[ O ] BÀI GỐC`, `[ C ] SAO CHÉP URL`, `[ T ] GIAO DIỆN` (hỗ trợ nhấn phím `O`, `C`, `T` trực tiếp trên bàn phím) và nút mở nhanh nguồn gốc.
+   - **Khối `.hero` trải rộng phía trên đường kẻ mảnh toàn khung nhìn (`1px` full-bleed hairline):** Căn thẳng hàng cột `5 / 13` với phần nội dung chính, hiển thị ô Pixelgram `56x56px`, nhãn chuyên mục `.cat-chip`, tiêu đề `H1` cân đối, đoạn dẫn `.standfirst`, dải siêu dữ liệu 4 cột có nhánh cây Unix `└ ` (`TÁC GIẢ`, `ĐƠN VỊ`, `NGÀY XUẤT BẢN`, `THỜI LƯỢNG`) và thanh `#source-url-bar` truy xuất URL bài gốc.
+   - **Chế độ Sáng / Tối nguyên bản `claude.dev` (`Light #FAF9F5` ⇋ `Dark #141413`):** Tự động khớp `prefers-color-scheme` của hệ điều hành và cho phép chuyển đổi tức thì qua nút `[ T ] GIAO DIỆN` (lưu `localStorage`), với 100% mã màu khai báo tập trung duy nhất trong `:root`.
+2. **Thanh Mục Lục Dạng Cây Kỹ Thuật (Anthropic `TREE` Rail — Cột `1 / 5`):**
+   - Phông chữ lập trình `JetBrains Mono`, các nhánh cây Unix `└` và thẻ định danh `TREE` tối giản không viền hộp thừa, nổi bật mục đang đọc bằng độ tương phản mực in (`var(--ink)`) và nhánh màu đất nung (`var(--accent)`).
    - **Tự động phân cấp H2 và H3:** Tiêu đề con (`H3`) nằm trong khối `.subs` đóng/mở mượt bằng CSS Grid (`grid-template-rows: 0fr` ↔ `1fr`) tự động bung ra khi cuộn tới chương tương ứng.
-   - **Hộp Active State Tinh Tế (Signature Pill Box):** Mục đang đọc được khoanh viền sắc nét.
-   - **Thanh Tiến Độ Đọc Retro ASCII (28-Char Bitmap Progress Bar):** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 86%`, đồng bộ cùng thanh tiến độ mảnh trên cùng (`#topProg`).
-   - **Responsive 3 Breakpoints chuẩn mực:** Desktop (`>1024px`) cố định `240px` sticky rail → Tablet (`≤1024px`) thu gọn `64px` icon strip kèm nút bung drawer → Mobile (`≤768px`) ẩn hoàn toàn và mở qua nút hamburger `#menu-toggle` + `#sidebar-backdrop`.
-   - **Ước tính thời gian đọc & tổng số từ:** Tự động đo và hiển thị `XX MIN READ · X.XXX TỪ`.
-   - **Tiêu đề trôi (Sticky Rail Title) & Thao tác nhanh:** Tự động hiện tiêu đề trên rail khi cuộn qua `H1`, tích hợp nút *Mở bài viết gốc ↗*, *Sao chép URL gốc* và *Cuộn lên đầu trang*.
-2. **Thanh Truy Xuất Nguồn Bài Viết Gốc Bắt Buộc (`#source-url-bar`) & Khung Đọc Rộng (Wide Canvas 980px):**
-   - **Bắt buộc hiển thị tường minh URL bài viết gốc (`{{ORIGINAL_URL}}`)** ở 4 vị trí đồng bộ: thẻ `<link rel="canonical">`, nút *Bài gốc ↗* trên thanh Header, thanh `#source-url-bar` ngay đầu bài đọc (hiển thị đầy đủ URL có thể bấm mở tab mới + nút *Sao chép URL*), và mục *Nguồn gốc* dưới chân bài viết (`.article-footer`).
-   - Mở rộng không gian đọc lên `980px`, chữ nội dung `Lora` serif dễ đọc dài giờ, tiêu đề `Plus Jakarta Sans` hiện đại, toàn bộ màu sắc/bóng đổ khai báo qua biến CSS `:root`.
-3. **Hình Ảnh & Sơ Đồ Độ Nét Cao Tự Chứa 100% (Base64 Self-Containment & Lightbox):**
-   - Đặt trong khung `.figure-card` bo tròn 14px kèm nhãn `.zoom-hint`.
-   - **Nhúng Base64 Data URI (`data:image/...;base64,...`)** và tự động gỡ `srcset` ngoài để file HTML hoạt động **100% offline**, không bao giờ vỡ ảnh bởi chính sách CORP (`cross-origin-resource-policy: same-origin`).
-   - **Click-to-Zoom Fullscreen Lightbox:** Bấm vào bất kỳ hình minh họa/sơ đồ nào để phóng to toàn màn hình (nhấn `Esc` để đóng).
+   - **Thanh Tiến Độ Đọc Retro ASCII (28-Char Bitmap Progress Bar):** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 86%`, đồng bộ cùng thanh tiến độ mảnh trên cùng (`#topProg`), thời gian đọc `XX MIN READ · X.XXX TỪ`, tiêu đề trôi `#railTitle` và cụm công cụ `SHARE & TOOLS` ghim đáy rail.
+   - **Responsive 3 Breakpoints chuẩn mực:** Desktop (`>1024px`) lưới 12 cột sticky rail → Tablet (`≤1024px`) thu gọn `64px` icon strip kèm nút bung drawer → Mobile (`≤768px`) ẩn hoàn toàn và mở qua nút hamburger `#menu-toggle` + `#sidebar-backdrop`.
+3. **Thẩm Mỹ Góc Vuông `0px` & Khung Hình Ảnh Base64 Tự Chứa 100% (`.figure-card` & Lightbox):**
+   - Toàn bộ khung mã nguồn `.code-panel` (thanh tiêu đề in hoa `38px` + nút `COPY`), khung sơ đồ `.figure-card`, bảng dữ liệu `.table-wrap`, lưới chỉ số `1px-gap` `.stats-grid` và sơ đồ vector `.vector-diagram` đều dùng góc vuông kiến trúc `0px` (`border: 1px solid var(--line-soft)`), không đổ bóng rườm rà, tiêu đề chương `H2` in hoa `JetBrains Mono` sắc nét.
+   - **Nhúng Base64 Data URI (`data:image/...;base64,...`)** và tự động gỡ `srcset` ngoài để file HTML hoạt động **100% offline**, kèm **Click-to-Zoom Fullscreen Lightbox** (`[ ESC ] Đóng`).
 4. **Sơ Đồ Vector Tương Tác & Hệ Thống Thẻ Ngữ Nghĩa (Semantic Cards):**
    - Sơ đồ kiến trúc vector `.vector-diagram` (chọn và copy được văn bản bên trong).
    - Khối mã nguồn `.code-panel` có thanh tiêu đề và nút `copyCodeBlock(this)`.
